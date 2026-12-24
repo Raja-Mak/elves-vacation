@@ -1,0 +1,58 @@
+Elves Vacation: Local Setup Instructions
+========================================
+
+React, TypeScript and Vite app that runs entirely in the browser. No database, API keys or .env file needed.
+
+PREREQUISITES
+-------------
+- Git: https://git-scm.com/downloads
+- Node.js, a current LTS release (includes npm): https://nodejs.org/
+  Tested with Node 22.
+
+SETUP (SAME ON WINDOWS, MACOS AND LINUX)
+----------------------------------------
+1. Check that the tools are installed:
+    git --version
+    node -v
+    npm -v
+
+2. Clone the repository:
+    git clone https://github.com/Raja-Mak/elves-vacation.git
+    cd elves-vacation
+
+3. Install the exact dependency versions from the lock file:
+    npm ci
+
+4. Start the development server:
+    npm run dev
+
+5. Open http://localhost:5173 in your browser. Code edits show up as you save.
+   Press Ctrl+C in the terminal to stop.
+
+RUN THE PRODUCTION BUILD
+------------------------
+    npm run build
+    npm run preview
+
+Then open http://localhost:4173. The built files are in the dist folder.
+
+OPEN FROM ANOTHER DEVICE ON THE SAME NETWORK
+--------------------------------------------
+    npm run dev -- --host
+
+Use the "Network" address it prints. You may need to allow Node through your firewall.
+
+TROUBLESHOOTING
+---------------
+- Port 5173 is busy: use the other address Vite shows in the terminal.
+- PowerShell says running scripts is disabled: use npm.cmd instead of npm,
+  or use Command Prompt.
+- Blank page after double-clicking index.html: use npm run dev or npm run preview.
+
+GOOD TO KNOW
+------------
+- Data is saved in the browser's local storage, so it does not sync between
+  browsers or devices.
+- Fonts load from Google Fonts. Offline, system fonts are used.
+- A warning about a chunk over 500 kB (build) or deprecated Recharts 2 (npm ci)
+  did not stop the build.
