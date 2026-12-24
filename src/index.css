@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #26211C;
+    background-color: #FDFBF5;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #FDFBF5;
+    background-image: radial-gradient(rgba(197, 155, 39, 0.16) 1px, transparent 1px),
+      radial-gradient(rgba(139, 30, 36, 0.05) 1px, transparent 1px);
+    background-size: 26px 26px;
+    background-position: 0 0, 13px 13px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+
+  /* Custom refined range slider */
+  input[type='range'].editorial-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 9999px;
+    background: #E6DCC8;
+    outline: none;
+  }
+
+  input[type='range'].editorial-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #14452F;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 1px 4px rgba(38, 33, 28, 0.25);
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  input[type='range'].editorial-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    background: #0E3121;
+  }
+
+  input[type='range'].editorial-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #14452F;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 1px 4px rgba(38, 33, 28, 0.25);
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .editorial-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E6DCC8;
+    border-radius: 1rem;
+    box-shadow: 0 2px 12px -2px rgba(38, 33, 28, 0.05), 0 1px 3px rgba(38, 33, 28, 0.03);
+  }
+}
+
+/* Clean print stylesheet for printable trip summaries */
+@media print {
+  @page {
+    size: portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #26211C !important;
+    font-size: 11pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .editorial-card,
+  .print-card {
+    box-shadow: none !important;
+    border-color: #D8CCB5 !important;
+    break-inside: avoid;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
